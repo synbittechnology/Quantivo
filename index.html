@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#121827" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Quantivo" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Quantivo</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="icons/icon-192.png" alt="Quantivo logo" />
+          <div>
+            <h1>Quantivo</h1>
+            <small>Trader Performance OS</small>
+          </div>
+        </div>
+        <nav id="module-nav" class="module-nav"></nav>
+        <button id="install-btn" class="button button-primary hidden">Install Quantivo</button>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div class="status-group">
+            <span id="offline-badge" class="badge hidden">Offline</span>
+            <span id="save-status" class="text-muted">Saved</span>
+          </div>
+          <button id="command-btn" class="button button-ghost" title="Open command palette (Ctrl/Cmd + K)">
+            Command Palette
+          </button>
+        </header>
+
+        <section id="module-container" class="module-container"></section>
+      </main>
+    </div>
+
+    <div id="install-banner" class="install-banner hidden">
+      <span>Install Quantivo for a faster offline experience.</span>
+      <div class="banner-actions">
+        <button id="banner-install" class="button button-primary">Install</button>
+        <button id="banner-dismiss" class="button button-ghost">Dismiss</button>
+      </div>
+    </div>
+
+    <div id="command-palette" class="palette hidden" role="dialog" aria-modal="true">
+      <div class="palette-panel">
+        <input id="palette-input" type="text" placeholder="Type a command or module..." />
+        <ul id="palette-list"></ul>
+      </div>
+    </div>
+
+    <template id="dashboard-template">
+      <section class="grid cols-3">
+        <article class="card"><h3>Total Trades</h3><p id="metric-trades">0</p></article>
+        <article class="card"><h3>Notes</h3><p id="metric-notes">0</p></article>
+        <article class="card"><h3>Playbooks</h3><p id="metric-playbooks">0</p></article>
+      </section>
+      <section class="card">
+        <h3>Daily Snapshot</h3>
+        <p>Quantivo saves automatically and works offline-first via IndexedDB.</p>
+      </section>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
